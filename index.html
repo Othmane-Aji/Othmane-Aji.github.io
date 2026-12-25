@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Othmane Aji, incident à résoudre</title>
+<meta name="claude:search" content="Portfolio interactif d’Othmane Aji, ingénieur IA et data scientist. Le visiteur résout un incident en faisant avancer une requête à travers un pipeline d’agents qui révèle son parcours, ses projets et ses compétences.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Special+Elite&family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;700&family=Martian+Mono:wght@300;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d2b27a;--card:#f6ecd6;--ink:#17120d;--soft:#453724;--hot:#7d0a05;--sun:#ffd400;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--card:#1c232d;--ink:#f7f2e6;--soft:#c9c1ae;--hot:#ff6b60;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10151c;--card:#1c232d;--ink:#f7f2e6;--soft:#c9c1ae;--hot:#ff6b60;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 20px}
+h1{font-size:clamp(2.3rem,9vw,5.2rem);line-height:.95;letter-spacing:-.03em;margin:18px 0}
+h2{font-size:1.8rem;line-height:1.1;margin-bottom:12px}
+h3{margin:18px 0 4px}
+.mono,#log{font-family:'Martian Mono',monospace;font-size:.72rem}
+.err{color:var(--hot);font-weight:600;overflow-wrap:anywhere}
+button,.btn{font:800 1rem 'Bricolage Grotesque',sans-serif;background:var(--sun);color:#17145c;border:2px solid #17145c;border-radius:99px;padding:11px 22px;cursor:pointer;box-shadow:4px 4px 0 var(--hot);text-decoration:none;display:inline-block;margin:16px 12px 0 0}
+button.alt{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:var(--bg);padding:18px 0 8px;margin-top:40px}
+#rail{display:flex;justify-content:space-between;position:relative}
+#rail:before,#fill{content:"";position:absolute;left:10%;top:13px;height:4px;background:var(--soft);width:80%}
+#fill{background:var(--hot);width:0;transition:width .6s}
+#rail button{all:unset;cursor:pointer;width:20%;text-align:center;position:relative;z-index:1;font-size:.75rem}
+#rail button:before{content:"";display:block;width:22px;height:22px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:4px solid var(--soft)}
+#rail button.on:before{border-color:var(--hot);background:var(--sun)}
+#rail button:focus-visible{outline:3px solid var(--hot)}
+#log{background:#0f0c3d;color:#ffd975;padding:12px 14px;border-radius:8px;margin:10px 0;min-height:64px;overflow-wrap:anywhere}
+section{background:var(--card);border:2px solid var(--ink);border-radius:4px 28px 4px 28px;padding:26px;margin:20px 0;scroll-margin-top:110px}
+section[hidden]{display:none}
+ul{padding-left:20px}
+.bar{height:26px;background:var(--hot);border-radius:0 99px 99px 0;transition:width .7s;width:100%;margin-bottom:10px}
+.chips span{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:3px 12px;margin:4px 2px;font-size:.88rem}
+a{color:inherit}
+#lab{margin-top:56px;scroll-margin-top:20px}
+#term{background:#0f0c3d;color:#ffd975;border-radius:8px;padding:16px;margin-top:20px;min-height:230px;overflow-wrap:anywhere}
+#term p{margin-bottom:8px}
+button:disabled{opacity:.5;cursor:wait}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,h3{font-family:'Oswald','Arial Narrow',sans-serif;letter-spacing:.01em}
+h1{font-family:'Special Elite','Courier New',monospace;font-size:clamp(2.2rem,8vw,4.4rem);line-height:1.12}
+.tape{background:repeating-linear-gradient(45deg,#ffd400 0 22px,#111 22px 44px);padding:9px 0;transform:rotate(-1.5deg);margin:0 -6px 28px}
+.tape b{display:block;background:#ffd400;color:#111;text-align:center;font:700 1.1rem 'Oswald',sans-serif;padding:4px}
+.stamp{display:inline-block;border:4px double var(--hot);color:var(--hot);font:700 1.25rem 'Oswald',sans-serif;padding:4px 14px;transform:rotate(-6deg);margin-top:14px}
+section,#lab{background:var(--card);border:1px solid var(--soft);border-radius:2px;box-shadow:7px 7px 0 rgba(0,0,0,.35)}
+#lab{padding:26px;border-top:10px solid var(--hot)}
+button,.btn{border-radius:3px;border-color:#111;color:#111;box-shadow:4px 4px 0 #a3120c}
+#log,#term{background:#090b0d;color:#ff9d8f;border-left:5px solid #ffd400;border-radius:0}
+#rail:before,#fill{height:2px;top:14px}
+#fill{background:#c4140d}
+#rail button.on:before{background:#c4140d;border-color:#ffd400}
+body{font:400 1.125rem/1.65 'Source Sans 3',system-ui,sans-serif}
+section,#lab{--ink:#1c1712;--soft:#4d4030;--hot:#94100a;--card:#f6ecd6;color:var(--ink)}
+.mono,#log,#term{font-size:.82rem;line-height:1.7}
+#rail button{font-size:.85rem;color:var(--ink)}
+#board{position:relative;height:560px;background:#6b4a2b;border:12px solid #3b2716;border-radius:4px;margin-top:16px;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+#board svg{position:absolute;inset:0;width:100%;height:100%;stroke:#e0140a;stroke-width:2.5}
+#board button{position:absolute;width:36%;max-width:180px;margin:0;padding:22px 8px 14px;background:#fbf6e9;color:#17120d;border:0;border-radius:1px;box-shadow:3px 5px 10px rgba(0,0,0,.5);font:400 1rem/1.3 'Special Elite',monospace;cursor:grab;touch-action:none}
+#board button:before{content:"";position:absolute;top:5px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#c4140d;box-shadow:1px 2px 3px #0008}
+#note{background:#fbf6e9;color:#17120d;padding:14px 16px;border-left:6px solid #c4140d;margin-top:12px;min-height:84px}
+</style>
+</head>
+<body>
+<main>
+<div class="tape" aria-hidden="true"><b>Scène de crime numérique, ne pas franchir</b></div>
+<p class="mono err">ERROR 500 · TeamIncompleteError: aucun ingénieur IA détecté dans votre pipeline</p>
+<div class="stamp">Confidentiel, dossier n° 500</div>
+<h1>Un crime a été commis dans votre pipeline.</h1>
+<p>Je suis <b>Othmane Aji</b>, ingénieur IA, data scientist et ML engineer au Maroc. J’ai conçu LogSolveAI, un système multi-agents qui analyse les pannes. Ici, il enquête sur la vôtre.</p>
+<button id="go">Lancer l’enquête</button><button class="alt" id="all">Je suis pressé, tout afficher</button><a class="btn" href="#lab">Casser un pipeline</a>
+
+<nav aria-label="Étapes de l’enquête"><div id="rail"><div id="fill"></div></div></nav>
+<div id="log" aria-live="polite">$ en attente d’un recruteur…</div>
+
+<section hidden>
+<h2>Fiche du suspect</h2>
+<p>Ingénieur d’État en Intelligence Artificielle, spécialisé en Python, IA générative et cloud.</p>
+<h3>École Nationale d’Intelligence Artificielle et du Digital, Berkane</h3><p>Diplôme d’Ingénieur d’État en IA, 2023 à 2026</p>
+<h3>École Supérieure de Technologie, Fès</h3><p>DUT en Informatique Décisionnelle, 2021 à 2023</p>
+<h3>Langues</h3><p>Arabe (maternelle), français (courant), anglais (professionnel)</p>
+</section>
+
+<section hidden>
+<h2>Pièce à conviction n° 1 : LogSolveAI</h2>
+<p><b>Data Scientist chez INTELCIA</b>, Casablanca, février à août 2026</p>
+<ul><li>Système SRE multi-agents autonome qui résume les erreurs des pipelines de données et propose des solutions.</li>
+<li>Architecture serverless événementielle sur GCP : Cloud Logging, Pub/Sub, Eventarc, Cloud Run.</li>
+<li>API Gitea pour le code et la configuration, Langfuse pour l’observabilité, BigQuery pour les rapports.</li>
+<li>Réduction du temps moyen d’analyse (MTTA).</li></ul>
+</section>
+
+<section hidden>
+<h2>Pièce n° 2 : un LLaMA mis au régime</h2>
+<p><b>Ingénieur IA chez ALTEN</b>, Fès, juillet à septembre 2025. Adaptation de LLaMA-3.2 avec LoRA.</p>
+<button id="lora" aria-pressed="false">Activer LoRA</button>
+<h3>Temps d’entraînement : <span id="t">100</span> %</h3><div class="bar" id="bt"></div>
+<h3>RAM utilisée : <span id="r">100</span> %</h3><div class="bar" id="br"></div>
+<p>Base 100 = fine-tuning complet. Correction de texte : précision 71 %, BLEU 88,82, latence 0,75 s.</p>
+</section>
+
+<section hidden>
+<h2>Pièce n° 3 : les projets</h2>
+<h3>Prédiction du churn, MLOps de bout en bout (2025)</h3><p>XGBoost et MLflow, CI/CD avec GitHub Actions et Docker, API REST et interface déployées sur AWS EC2 via ECR.</p>
+<h3>Amajas, recherche d’emploi automatisée (2025)</h3><p>Agents qui scrapent, font le matching et candidatent. LangChain, LangGraph et Gemini analysent le CV et rédigent les lettres.</p>
+<a class="btn" href="https://github.com/Othmane-Aji" target="_blank" rel="noopener">Voir mon GitHub</a>
+</section>
+
+<section hidden>
+<h2>Rapport final : cause identifiée</h2>
+<p class="mono err">root_cause: Othmane n’a pas encore été recruté</p>
+<h3>Outils disponibles pour le correctif</h3>
+<div class="chips" id="chips"></div>
+<h3>Solution suggérée</h3><p>Ouvrir une conversation.</p>
+<a class="btn" href="mailto:othmaneaji@gmail.com?subject=Incident%20r%C3%A9solu%20%3A%20parlons-nous">Appliquer le correctif : m’écrire</a>
+<a class="btn" href="https://linkedin.com/in/othmane-aji" target="_blank" rel="noopener">LinkedIn</a>
+<p>othmaneaji@gmail.com</p>
+</section>
+<h2 style="margin-top:56px">Le tableau d’enquête</h2>
+<p>Déplacez les preuves, les fils suivent. Touchez-en une pour lire la déposition.</p>
+<div id="board"><svg aria-hidden="true"></svg></div>
+<p id="note" aria-live="polite">Cinq preuves, un seul suspect.</p>
+<div id="lab">
+<h2>Cassez mon pipeline</h2>
+<p>Choisissez une panne et suivez son diagnostic. C’est une simulation inspirée de LogSolveAI, avec des données fictives.</p>
+<button data-p="0">Changer un schéma</button><button data-p="1">Saturer la mémoire</button><button data-p="2">Expirer un accès</button>
+<div id="term" class="mono" role="log">$ pipeline opérationnel. Pour l’instant.</div>
+<p id="score" aria-live="polite">Pannes résolues : 0 sur 3</p>
+</div>
+</main>
+<script>
+const names=['Profil','INTELCIA','ALTEN','Projets','Solution'];
+const logs=['[Cloud Logging] anomalie captée : poste vacant. Profil suspect trouvé.','[Pub/Sub] message publié : expérience en systèmes multi-agents.','[Eventarc] déclenchement : optimisation de LLM détectée.','[Cloud Run] conteneurs démarrés : 2 projets en preuve.','[BigQuery] rapport stocké. Solution : recruter.'];
+const S=[...document.querySelectorAll('section')],rail=document.getElementById('rail'),go=document.getElementById('go');
+let step=-1;
+const B=names.map((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);rail.append(b);return b});
+function show(i,all){
+ step=i;
+ S.forEach((s,j)=>s.hidden=!(all||j===i));
+ B.forEach((b,j)=>b.classList.toggle('on',j<=i));
+ document.getElementById('fill').style.width=i*20+'%';
+ document.getElementById('log').textContent=all?'[mode pressé] toutes les preuves sont affichées.':logs[i];
+ go.textContent=i<4?'Étape suivante : '+names[i+1]:'Relancer l’enquête';
+ if(!all){const n=document.createElement('button');n.textContent=go.textContent;n.onclick=()=>go.click();S[i].querySelector('.next')?.remove();if(i<4){n.className='next';S[i].append(n)}S[i].scrollIntoView({behavior:'smooth'})}
+}
+go.onclick=()=>show(step<4?step+1:0);
+document.getElementById('all').onclick=()=>{document.querySelectorAll('.next').forEach(e=>e.remove());show(4,true)};
+document.getElementById('lora').onclick=e=>{
+ const on=e.target.getAttribute('aria-pressed')!=='true';
+ e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Désactiver LoRA':'Activer LoRA';
+ [['t','bt',37],['r','br',61]].forEach(([a,b,v])=>{document.getElementById(a).textContent=on?v:100;document.getElementById(b).style.width=(on?v:100)+'%'});
+};
+'Python,FastAPI,Flask,SQL,TypeScript,PyTorch,TensorFlow,Scikit-learn,Prophet,XGBoost,NLP,RAG,LangChain,LangGraph,Docker,Kubernetes,GitHub Actions,GitLab CI/CD,MLflow,Linux,AWS,GCP,Spark,Hadoop,Databricks,Airflow,Kafka,Talend,Power BI,Grafana,PostgreSQL,MySQL'.split(',').forEach(x=>{const s=document.createElement('span');s.textContent=x;document.getElementById('chips').append(s,' ')});
+const P=[
+['KeyError: colonne « client_id » introuvable','une colonne a été renommée en amont','mettre à jour le mapping et ajouter un test de schéma'],
+['MemoryError: conteneur arrêté (limite atteinte)','tout le fichier est chargé en mémoire','traiter par lots, puis ajuster la limite Cloud Run'],
+['403 PermissionDenied sur BigQuery','le rôle du compte de service a expiré','rétablir le rôle minimal nécessaire et surveiller son expiration']];
+const term=document.getElementById('term'),pb=[...document.querySelectorAll('[data-p]')],done=new Set();
+pb.forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.p,[e,c,f]=P[i];term.textContent='';pb.forEach(x=>x.disabled=true);
+ const L=['💥 '+e,'📡 Cloud Logging capte l’erreur','📨 Pub/Sub et Eventarc réveillent l’agent','🔎 Agent contexte : lecture du code via Gitea','🧠 Agent analyse : '+c,'🛠️ Correctif suggéré : '+f,'🗄️ Rapport enregistré dans BigQuery'];
+ L.forEach((t,k)=>setTimeout(()=>{
+  const p=document.createElement('p');p.textContent=t;term.append(p);
+  if(k===L.length-1){pb.forEach(x=>x.disabled=false);done.add(i);document.getElementById('score').textContent='Pannes résolues : '+done.size+' sur 3'+(done.size===3?'. Il ne manque plus que la vraie : écrivez à othmaneaji@gmail.com':'')}
+ },k*700));
+});
+const E=[
+['Suspect : O. Aji',32,40,'Ingénieur d’État en IA. Signes particuliers : Python, IA générative, cloud.'],
+['Preuve A : LogSolveAI',3,5,'INTELCIA, 2026. Un système multi-agents qui résume les erreurs des pipelines et propose des solutions.'],
+['Preuve B : LoRA',60,7,'ALTEN, 2025. Temps d’entraînement réduit de 63 % et RAM de 39 % face au fine-tuning complet.'],
+['Preuve C : Churn',4,74,'XGBoost, MLflow, GitHub Actions, Docker et déploiement sur AWS.'],
+['Preuve D : Amajas',60,72,'Des agents LangGraph et Gemini qui cherchent un emploi, analysent le CV et rédigent les lettres.']];
+const bd=document.getElementById('board'),sv=bd.querySelector('svg');
+const cards=E.map(([t,x,y,d])=>{const b=document.createElement('button');b.textContent=t;b.style.left=x+'%';b.style.top=y+'%';b.style.transform='rotate('+((x+y)%7-3)+'deg)';bd.append(b);
+ b.onclick=()=>document.getElementById('note').textContent=t+'. '+d;
+ let o;
+ b.onpointerdown=e=>{o=[e.clientX-b.offsetLeft,e.clientY-b.offsetTop];b.setPointerCapture(e.pointerId)};
+ b.onpointermove=e=>{if(!o)return;b.style.left=Math.max(0,Math.min(e.clientX-o[0],bd.clientWidth-b.offsetWidth))+'px';b.style.top=Math.max(0,Math.min(e.clientY-o[1],bd.clientHeight-b.offsetHeight))+'px';wire()};
+ b.onpointerup=b.onpointercancel=()=>o=null;
+ return b});
+function wire(){const c=b=>[b.offsetLeft+b.offsetWidth/2,b.offsetTop+12],[a,z]=c(cards[0]);
+ sv.innerHTML=cards.slice(1).map(b=>{const[x,y]=c(b);return '<line x1="'+a+'" y1="'+z+'" x2="'+x+'" y2="'+y+'"/>'}).join('')}
+wire();addEventListener('resize',wire);document.fonts?.ready.then(wire);
+</script>
+</body>
+</html>
