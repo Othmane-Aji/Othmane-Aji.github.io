@@ -1,0 +1,10 @@
+# Private CV containing phone number and photo - never publish
+CV_OTHMANE_AJI_AI_DS.pdf
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+lighthouse-report.*
+screenshots/
